@@ -45,8 +45,13 @@ been done elsewhere; KVM 1 is too small.
 
 ## From the Hostinger Web Console (no SSH, nothing uploaded from the PC)
 
-The code goes to a private GitHub repository (`frenomer86/ghanawatch`), and the server pulls it from there, so the
-PC's connection is never used. Open hPanel → **VPS** → **Manage** → **Web Console** and paste, one block at a time:
+The code is on GitHub (`frenomer86/ghanawatch`), and the server pulls it from there, so the PC's connection is never
+used. Open hPanel → **VPS** → **Manage** → **Web Console** and paste, one block at a time. Start with `tmux new -s gw`
+so a long step keeps running if the browser tab closes (`tmux attach -t gw` brings it back).
+
+The repository is public, so step 1 is not needed: install git (`apt-get update -y && apt-get install -y git`) and in
+step 2 replace the first two lines with `git clone https://github.com/frenomer86/ghanawatch.git /opt/ghanawatch`.
+Step 1 is only for a private repository.
 
 ```bash
 # 1. Let the server read the private repository (once)
