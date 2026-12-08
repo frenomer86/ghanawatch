@@ -32,7 +32,8 @@
     "air": "Mframa ne ɔhyew",
     "reservoirs": "Nsuo akorae ne atare",
     "coast": "Mpoano",
-    "landWater": "Asase ne nsuo"
+    "landWater": "Asase ne nsuo",
+    "ask": "Bisa GhanaWatch"
   },
   "home": {
     "title": "Nea ɛresesa wɔ Ghana seesei",
@@ -159,5 +160,11 @@
     "pause": "Gyina",
     "year": "Afe",
     "water": "Nsuo"
+  },
+  "ask": {
+    "title": "Bisa GhanaWatch",
+    "submit": "Bisa",
+    "nav": "Bisa",
+    "label": "Wo asɛmmisa"
   }
 }

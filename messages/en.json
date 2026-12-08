@@ -31,7 +31,8 @@
     "air": "Air and heat",
     "reservoirs": "Reservoirs and lakes",
     "coast": "Coastline",
-    "landWater": "Land and water"
+    "landWater": "Land and water",
+    "ask": "Ask GhanaWatch"
   },
   "home": {
     "title": "Ghana's monthly satellite report on its land and rivers",
@@ -515,5 +516,33 @@
     "askInstead": "Ask about a place",
     "openMap": "Open the map",
     "linkLabel": "Time machine"
+  },
+  "ask": {
+    "kicker": "Ask",
+    "title": "Ask GhanaWatch",
+    "intro": "Ask about any town, district, region, forest reserve or river in Ghana: mining, forest, rivers, fires, floods, air, heat, dams, the coast, or how a place has changed.",
+    "label": "Your question",
+    "placeholder": "What is happening in Obuasi?",
+    "submit": "Ask",
+    "try": "Try one of these",
+    "working": "Looking through the record…",
+    "failed": "The record could not be read just now. Try again in a minute.",
+    "noAnswer": "GhanaWatch could not answer that.",
+    "about": "{place}, {period}",
+    "alsoCalled": "Other places called {place}:",
+    "how": "How this was worked out",
+    "kind": {
+      "country": "country",
+      "region": "region",
+      "district": "district",
+      "reserve": "protected area",
+      "town": "town",
+      "river": "river",
+      "point": "point"
+    },
+    "method": "Answers come only from GhanaWatch's own record. A question is read for its place, subject and period; fixed tools then read the record, and every figure in the answer comes from them. Where a language model helps to read the question, it never sees the data and never writes a figure. A detection is evidence of change seen from space, not a legal finding.",
+    "homeTitle": "Ask about your area",
+    "homeHelp": "A town, a district, a river or a forest reserve.",
+    "nav": "Ask"
   }
 }

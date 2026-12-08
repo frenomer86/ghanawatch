@@ -127,6 +127,22 @@ services:
       db:
         condition: service_healthy
 
+  # Optional: a small open language model that helps Ask GhanaWatch read questions (deploy/console-ask.sh turns
+  # it on). It publishes no port, never sees the data and never writes an answer; without it the built-in
+  # rules read the questions.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ask"]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks: [internal, edge]
+    environment:
+      OLLAMA_KEEP_ALIVE: 24h
+      OLLAMA_NUM_PARALLEL: "2"
+    volumes:
+      - ollama:/root/.ollama
+
   caddy:
     image: caddy:2.8
     restart: unless-stopped
@@ -157,5 +173,6 @@ volumes:
   uploads:
   releases:
   alerts:
+  ollama:
   caddy_data:
   caddy_config:

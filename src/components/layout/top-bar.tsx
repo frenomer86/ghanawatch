@@ -23,6 +23,7 @@ export const GROUPS = [
   {
     key: "groupAct",
     items: [
+      { href: "/ask", key: "ask" },
       { href: "/report", key: "report" },
       { href: "/check", key: "checkLand" },
       { href: "/my-area", key: "myArea" },
