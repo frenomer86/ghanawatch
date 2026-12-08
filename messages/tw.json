@@ -151,5 +151,13 @@
   "land": {
     "eudrTitle": "Kookoo mfuw ne EU kwae mmara",
     "eudrBody": "Efi 30 December 2026, kookoo a wɔtɔn kɔ EU no ɛsɛ sɛ efi asase a wɔantwa kwae so mfi 31 December 2020. Fa pin si wo afuw so na amanneɛbɔ no bɛkyerɛ kwae a na ɛwɔ so 2020 awiei, EU ankasa map so, ne nnua a ayera fi saa bere no. Tintim PDF no ma wo tɔfo anaa wo kuw. Ɛyɛ adansedi, ɛnyɛ mmara so gyinae; COCOBOD nhyehyɛe no da so wɔ hɔ."
+  },
+  "timeline": {
+    "kicker": "Nsakrae wɔ mmere mu",
+    "title": "Mmere afiri",
+    "play": "Bɔ",
+    "pause": "Gyina",
+    "year": "Afe",
+    "water": "Nsuo"
   }
 }

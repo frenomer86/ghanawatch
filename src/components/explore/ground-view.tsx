@@ -432,6 +432,9 @@ export function GroundView({ lat, lon, eventId, initialMode = "photo", initialRe
                   {t("backToMap")}
                 </Link>
               </Button>
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/timeline?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`}>{t("timeMachine")}</Link>
+              </Button>
               {eventId && (
                 <Button variant="ghost" size="sm" asChild>
                   <Link href={`/event/${eventId}`}>{t("openRecord")}</Link>

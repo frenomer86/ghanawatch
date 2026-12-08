@@ -257,7 +257,8 @@
     "paneLabel": "Close-up captured {date}",
     "paneLabelUnknown": "Close-up, capture date not published",
     "show": "Show",
-    "taggedRadar": "Radar pass {date}, checked by a moderator"
+    "taggedRadar": "Radar pass {date}, checked by a moderator",
+    "timeMachine": "Time machine"
   },
   "alerts": {
     "title": "Recent changes",
@@ -479,5 +480,40 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you asked for does not exist or has moved.",
     "goHome": "Go to the map"
+  },
+  "timeline": {
+    "kicker": "Change over time",
+    "title": "Time machine",
+    "intro": "One place, every dry season since 2018: the satellite's picture of it each year, and how much of the ground was green, bare or under water.",
+    "loading": "Reading nine years of satellite passes over this place. The first time takes about half a minute.",
+    "failed": "The satellite record for this place could not be read. Try again in a minute.",
+    "busy": "The server is busy reading satellite images. Try again in a minute.",
+    "none": "There is no clear dry-season imagery of this place yet.",
+    "pictures": "Pictures by year",
+    "frameAlt": "Satellite picture of this place in the {year} dry season, taken {date}",
+    "frameCaption": "Sentinel-2, {date}: the clearest pass of that dry season. The square is 4 km across; the circle is the 1 km measured below.",
+    "noPictures": "No clear picture this season.",
+    "play": "Play",
+    "pause": "Pause",
+    "previous": "Earlier year",
+    "next": "Later year",
+    "scrub": "Year",
+    "measured": "What the ground was",
+    "measuredNote": "The {ha} hectares within 1 km, January to March each year.",
+    "chart": "Ground cover within 1 km by year",
+    "dense": "Dense green vegetation",
+    "other": "Other vegetation",
+    "bare": "Bare, dry or built-up ground",
+    "water": "Open water",
+    "unreliable": "Cloudy or hazy season",
+    "year": "Year",
+    "download": "Download the film (GIF)",
+    "groundView": "Open in Ground view",
+    "checkLand": "Check this land",
+    "method": "Measured by GhanaWatch from Copernicus Sentinel-2 at 20 m: the clearest passes of January to March each year, clouds masked, classed by the same rules every year. A season dulled by Harmattan haze is hatched and left out of the comparison. Dry-season grass and burnt ground count as bare, so in the north the bare share is high every year; what matters is how it moves.",
+    "pickPlace": "The Time machine needs a place. Ask about a town, river or reserve, or open the map and choose a spot.",
+    "askInstead": "Ask about a place",
+    "openMap": "Open the map",
+    "linkLabel": "Time machine"
   }
 }

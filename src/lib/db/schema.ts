@@ -1193,3 +1193,12 @@ export const alertDigests = pgTable(
   },
   (t) => [uniqueIndex("alert_digests_week_uq").on(t.weekEnding)],
 );
+
+/** Time machine: yearly ground-cover measurements of a place (src/lib/server/explore/timeline.ts). */
+export const placeTimelines = pgTable("place_timelines", {
+  key: text("key").primaryKey(),
+  lat: doublePrecision("lat").notNull(),
+  lon: doublePrecision("lon").notNull(),
+  payload: jsonb("payload").notNull(),
+  computedAt: timestamp("computed_at", { withTimezone: true }).notNull().defaultNow(),
+});

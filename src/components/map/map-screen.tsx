@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import useSWR from "swr";
 import type { FeatureCollection } from "geojson";
-import { ArrowLeft, ChevronDown, ChevronUp, Maximize2, PanelLeftClose, PanelLeftOpen, Rotate3d, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Maximize2, PanelLeftClose, PanelLeftOpen, History, Rotate3d, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { groundViewHref } from "@/lib/explore/imagery";
 import { fetcher } from "@/lib/client/fetcher";
@@ -318,6 +318,12 @@ export function MapScreen({ styleUrl, initial }: Props) {
               <Link href={groundViewHref(spot.lat, spot.lon)}>
                 <Rotate3d className="size-4" aria-hidden />
                 {tx("groundView")}
+              </Link>
+            </Button>
+            <Button asChild size="sm" variant="outline" className="mt-1.5 w-full">
+              <Link href={`/timeline?lat=${spot.lat.toFixed(3)}&lon=${spot.lon.toFixed(3)}`}>
+                <History className="size-4" aria-hidden />
+                {tx("timeMachine")}
               </Link>
             </Button>
           </div>

@@ -11,16 +11,18 @@ import { parseSceneId } from "./passes";
 
 /**
  * The Time machine's measurements for a spot: for every dry season since 2018, a cloud-masked Sentinel-2
- * composite (the clearest passes of December to March, 20 m pixels) of the ground within 1 km, and the
+ * composite (the clearest passes of January to March, 20 m pixels) of the ground within 1 km, and the
  * share of it under dense vegetation, other vegetation, bare ground and open water. The same months, the
- * same rules and the same circle every year, so the years compare. The dry season is used because it is
- * when the sky over southern Ghana is clear and when bare ground is not hidden by grass.
+ * same rules and the same circle every year, so the years compare. January to March is used because the sky
+ * is clearest then, grass has dried so bare ground is not hidden, and the vegetation is at the same stage of
+ * its year each time. Harmattan haze can still dull a whole season; a year that drops and fully recovers the
+ * next is marked unreliable (flagSpikes) and left out of comparisons.
  *
  * A finished season never changes, so results are kept in the database (place_timelines) and the current
  * season is refreshed after REFRESH_DAYS.
  */
 const RES_M = 20;
-const MAX_SCENES = 4;
+const MAX_SCENES = 6;
 const REFRESH_DAYS = 10;
 const DAY = 86_400_000;
 const slots = new Semaphore(8);
@@ -31,7 +33,7 @@ const memory = new TtlCache<Timeline>(300, 6 * 3_600_000);
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 function season(year: number) {
-  return { from: `${year - 1}-12-01`, to: `${year}-03-31` };
+  return { from: `${year}-01-01`, to: `${year}-03-31` };
 }
 
 function pick(scenes: Scene[], epsg: number): Scene[] {
@@ -61,6 +63,28 @@ export function coverShares(c: { ndvi: Float32Array; ndwi: Float32Array; count: 
   const barePct = r1(pct(bare));
   const waterPct = r1(pct(water));
   return { densePct, barePct, waterPct, otherPct: seen ? r1(Math.max(0, 100 - densePct - barePct - waterPct)) : 0, clearShare: within ? Math.round((seen / within) * 100) / 100 : 0 };
+}
+
+/**
+ * Vegetation does not lose a quarter of the ground in one season and have it all back the next: a year that
+ * stands 25 points or more below (or above) both its neighbours, which agree with each other within 10, was
+ * a hazy season, not a change on the ground. The first and last years are judged against the two beside
+ * them. (Pure; exported for tests.)
+ */
+export function flagSpikes(years: TimelineYear[]): TimelineYear[] {
+  const ok = years.filter((y) => y.status === "ok");
+  const odd = new Set<number>();
+  for (let i = 0; i < ok.length; i++) {
+    const a = ok[i === 0 ? 1 : i - 1];
+    const b = ok[i === 0 ? 2 : i === ok.length - 1 ? i - 2 : i + 1];
+    if (!a || !b) continue;
+    const d1 = ok[i].densePct - a.densePct;
+    const d2 = ok[i].densePct - b.densePct;
+    // The newest year can be a real, sudden clearing; only an older year can be shown to have recovered.
+    if (i === ok.length - 1) continue;
+    if (Math.abs(d1) >= 25 && Math.abs(d2) >= 25 && Math.sign(d1) === Math.sign(d2) && Math.abs(a.densePct - b.densePct) <= 10) odd.add(ok[i].year);
+  }
+  return years.map((y) => (odd.has(y.year) ? { ...y, status: "unreliable" as const } : y));
 }
 
 async function oneYear(year: number, lon: number, lat: number, now: Date): Promise<TimelineYear> {
@@ -106,7 +130,7 @@ async function oneYear(year: number, lon: number, lat: number, now: Date): Promi
 }
 
 async function build(lon: number, lat: number, now: Date, kept: Map<number, TimelineYear>): Promise<Timeline> {
-  const lastYear = now.getUTCMonth() === 11 ? now.getUTCFullYear() + 1 : now.getUTCFullYear();
+  const lastYear = now.getUTCFullYear();
   const years: number[] = [];
   for (let y = TIMELINE_FIRST_YEAR; y <= lastYear; y++) years.push(y);
   const notes: string[] = [];
@@ -114,14 +138,14 @@ async function build(lon: number, lat: number, now: Date, kept: Map<number, Time
     years.map((y) => {
       // A finished season that was read well does not change.
       const old = kept.get(y);
-      if (old && old.status === "ok" && new Date(`${old.to}T23:59:59Z`) < now) return old;
+      if (old && old.status !== "cloudy" && old.status !== "no-imagery" && new Date(`${old.to}T23:59:59Z`) < now) return old;
       return oneYear(y, lon, lat, now).catch((e: unknown) => {
         notes.push(`${y}: ${e instanceof Error ? e.message : String(e)}`);
         return null;
       });
     }),
   );
-  const list = out.filter((v): v is TimelineYear => v !== null).filter((v, i, a) => v.status !== "no-imagery" || i < a.length - 1);
+  const list = flagSpikes(out.filter((v): v is TimelineYear => v !== null).filter((v, i, a) => v.status !== "no-imagery" || i < a.length - 1));
   return { point: { lat, lon }, radiusM: TIMELINE_RADIUS_M, areaHa: Math.round((Math.PI * TIMELINE_RADIUS_M ** 2) / 10_000), years: list, notes };
 }
 

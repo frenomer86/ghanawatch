@@ -9,7 +9,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { EventDetail } from "@/components/domain/event-detail";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { MapPin, Rotate3d } from "lucide-react";
+import { MapPin, History, Rotate3d } from "lucide-react";
 import { groundViewHref } from "@/lib/explore/imagery";
 import { Suspense } from "react";
 
@@ -61,6 +61,12 @@ async function EventBody({ params }: { params: PageProps<"/[locale]/event/[id]">
           <Link href={groundViewHref(event.centroid.lat, event.centroid.lon, event.id)}>
             <Rotate3d className="size-4" aria-hidden />
             {tx("groundView")}
+          </Link>
+        </Button>
+        <Button asChild variant="outline" className="w-full">
+          <Link href={`/timeline?lat=${event.centroid.lat.toFixed(3)}&lon=${event.centroid.lon.toFixed(3)}`}>
+            <History className="size-4" aria-hidden />
+            {tx("timeMachine")}
           </Link>
         </Button>
         <Button asChild variant="outline" className="w-full">
